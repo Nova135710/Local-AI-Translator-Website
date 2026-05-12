@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Language Translator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <h2 style="margin-bottom: 15px;">Local AI Language Translator</h2>
+
+        <div>
+            <div>
+                <label for="status">Status:</label>
+                <input type="text" id="textStatus" disabled placeholder="Ready To Translate!">
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-translate">Translate</button>
+        </div>
+
+        <div class="parent">
+
+            <div class="child">
+                <select class="form-select" aria-label="Default select example" id="fromLanguage">
+                    <option value="Afar aa">Afar</option>
+                    <option value="Abkhazian ab">Abkhazian</option>
+                    <option value="Afrikaans af">Afrikaans</option>
+                    <option value="Akan ak">Akan</option>
+                    <option value="Albanian sq">Albanian</option>
+                    <option value="Amharic am">Amharic</option>
+                    <option value="Arabic ar">Arabic</option>
+                    <option value="Aragonese an">Aragonese</option>
+                    <option value="Armenian hy">Armenian</option>
+                    <option value="Assamese as">Assamese</option>
+                    <option value="Azerbaijani az">Azerbaijani</option>
+                    <option value="Bambara bm">Bambara</option>
+                    <option value="Bashkir ba">Bashkir</option>
+                    <option value="Basque eu">Basque</option>
+                    <option value="Belarusian be">Belarusian</option>
+                    <option value="Bengali bn">Bengali</option>
+                    <option value="Bosnian bs">Bosnian</option>
+                    <option value="Breton br">Breton</option>
+                    <option value="Bulgarian bg">Bulgarian</option>
+                    <option value="Burmese my">Burmese</option>
+                    <option value="Catalan ca">Catalan</option>
+                    <option value="Central Khmer-km">Central Khmer</option>
+                    <option value="Chechen ce">Chechen</option>
+                    <option value="Chichewa ny">Chichewa</option>
+                    <option value="Chinese zh">Chinese</option>
+                    <option value="Chuvash cv">Chuvash</option>
+                    <option value="Cornish kw">Cornish</option>
+                    <option value="Corsican co">Corsican</option>
+                    <option value="Croatian hr">Croatian</option>
+                    <option value="Czech cs">Czech</option>
+                    <option value="Danish da">Danish</option>
+                    <option value="Divehi dv">Divehi</option>
+                    <option value="Dutch nl">Dutch</option>
+                    <option value="Dzongkha dz">Dzongkha</option>
+                    <option value="English en" selected>English</option>
+                    <option value="Esperanto eo">Esperanto</option>
+                    <option value="Estonian et">Estonian</option>
+                    <option value="Ewe ee">Ewe</option>
+                    <option value="Faroese fo">Faroese</option>
+                    <option value="Filipino fil">Filipino</option>
+                    <option value="Finnish fi">Finnish</option>
+                    <option value="French fr">French</option>
+                    <option value="Fulah ff">Fulah</option>
+                    <option value="Galician gl">Galician</option>
+                    <option value="Ganda lg">Ganda</option>
+                    <option value="Georgian ka">Georgian</option>
+                    <option value="German de">German</option>
+                    <option value="Greek el">Greek</option>
+                    <option value="Guarani gn">Guarani</option>
+                    <option value="Gujarati gu">Gujarati</option>
+                    <option value="Haitian ht">Haitian</option>
+                    <option value="Hausa ha">Hausa</option>
+                    <option value="Hebrew he">Hebrew</option>
+                    <option value="Hindi hi">Hindi</option>
+                    <option value="Hungarian hu">Hungarian</option>
+                    <option value="Icelandic is">Icelandic</option>
+                    <option value="Ido io">Ido</option>
+                    <option value="Igbo ig">Igbo</option>
+                    <option value="Indonesian id">Indonesian</option>
+                    <option value="Interlingua ia">Interlingua</option>
+                    <option value="Interlingue ie">Interlingue</option>
+                    <option value="Inuktitut iu">Inuktitut</option>
+                    <option value="Inupiaq ik">Inupiaq</option>
+                    <option value="Irish ga">Irish</option>
+                    <option value="Italian it">Italian</option>
+                    <option value="Japanese ja">Japanese</option>
+                    <option value="Javanese jv">Javanese</option>
+                    <option value="Kalaallisut kl">Kalaallisut</option>
+                    <option value="Kannada kn">Kannada</option>
+                    <option value="Kashmiri ks">Kashmiri</option>
+                    <option value="Kazakh kk">Kazakh</option>
+                    <option value="Kikuyu ki">Kikuyu</option>
+                    <option value="Kinyarwanda rw">Kinyarwanda</option>
+                    <option value="Korean ko">Korean</option>
+                    <option value="Kurdish ku">Kurdish</option>
+                    <option value="Kyrgyz ky">Kyrgyz</option>
+                    <option value="Lao lo">Lao</option>
+                    <option value="Latin la">Latin</option>
+                    <option value="Latvian lv">Latvian</option>
+                    <option value="Lingala ln">Lingala</option>
+                    <option value="Lithuanian lt">Lithuanian</option>
+                    <option value="Luba-Katanga lu">Luba-Katanga</option>
+                    <option value="Luxembourgish lb">Luxembourgish</option>
+                    <option value="Macedonian mk">Macedonian</option>
+                    <option value="Malagasy mg">Malagasy</option>
+                    <option value="Malay ms">Malay</option>
+                    <option value="Malayalam ml">Malayalam</option>
+                    <option value="Maltese mt">Maltese</option>
+                    <option value="Manx gv">Manx</option>
+                    <option value="Maori mi">Maori</option>
+                    <option value="Marathi mr">Marathi</option>
+                    <option value="Mongolian mn">Mongolian</option>
+                    <option value="Navajo nv">Navajo</option>
+                    <option value="Nepali ne">Nepali</option>
+                    <option value="North Ndebele nd">North Ndebele</option>
+                    <option value="Northern Sami se">Northern Sami</option>
+                    <option value="Norwegian no">Norwegian</option>
+                    <option value="Norwegian Bokmål-nb">Norwegian Bokmål</option>
+                    <option value="Norwegian Nynorsk-nn">Norwegian Nynorsk</option>
+                    <option value="Occitan oc">Occitan</option>
+                    <option value="Oriya or">Oriya</option>
+                    <option value="Oromo om">Oromo</option>
+                    <option value="Ossetian os">Ossetian</option>
+                    <option value="Pashto ps">Pashto</option>
+                    <option value="Persian fa">Persian</option>
+                    <option value="Polish pl">Polish</option>
+                    <option value="Portuguese pt">Portuguese</option>
+                    <option value="Punjabi pa">Punjabi</option>
+                    <option value="Quechua qu">Quechua</option>
+                    <option value="Romanian ro">Romanian</option>
+                    <option value="Romansh rm">Romansh</option>
+                    <option value="Rundi rn">Rundi</option>
+                    <option value="Russian ru">Russian</option>
+                    <option value="Sango sg">Sango</option>
+                    <option value="Sanskrit sa">Sanskrit</option>
+                    <option value="Sardinian sc">Sardinian</option>
+                    <option value="Scottish Gaelic-gd">Scottish Gaelic</option>
+                    <option value="Serbian sr">Serbian</option>
+                    <option value="Shona sn">Shona</option>
+                    <option value="Sichuan Yi-ii">Sichuan Yi</option>
+                    <option value="Sindhi sd">Sindhi</option>
+                    <option value="Sinhala si">Sinhala</option>
+                    <option value="Slovak sk">Slovak</option>
+                    <option value="Slovenian sl">Slovenian</option>
+                    <option value="Somali so">Somali</option>
+                    <option value="South Ndebele-nr">South Ndebele</option>
+                    <option value="Southern Sotho-st">Southern Sotho</option>
+                    <option value="Spanish es">Spanish</option>
+                    <option value="Sundanese su">Sundanese</option>
+                    <option value="Swahili sw">Swahili</option>
+                    <option value="Swati ss">Swati</option>
+                    <option value="Swedish sv">Swedish</option>
+                    <option value="Tagalog tl">Tagalog</option>
+                    <option value="Tajik tg">Tajik</option>
+                    <option value="Tamil ta">Tamil</option>
+                    <option value="Tatar tt">Tatar</option>
+                    <option value="Telugu te">Telugu</option>
+                    <option value="Thai th">Thai</option>
+                    <option value="Tibetan bo">Tibetan</option>
+                    <option value="Tigrinya ti">Tigrinya</option>
+                    <option value="Tonga to">Tonga</option>
+                    <option value="Tsonga ts">Tsonga</option>
+                    <option value="Tswana tn">Tswana</option>
+                    <option value="Turkish tr">Turkish</option>
+                    <option value="Turkmen tk">Turkmen</option>
+                    <option value="Uyghur ug">Uyghur</option>
+                    <option value="Ukrainian uk">Ukrainian</option>
+                    <option value="Urdu ur">Urdu</option>
+                    <option value="Uzbek uz">Uzbek</option>
+                    <option value="Venda ve">Venda</option>
+                    <option value="Vietnamese vi">Vietnamese</option>
+                    <option value="Volapük vo">Volapük</option>
+                    <option value="Walloon wa">Walloon</option>
+                    <option value="Welsh cy">Welsh</option>
+                    <option value="Western Frisian-fy">Western Frisian</option>
+                    <option value="Wolof wo">Wolof</option>
+                    <option value="Xhosa xh">Xhosa</option>
+                    <option value="Yiddish yi">Yiddish</option>
+                    <option value="Yoruba yo">Yoruba</option>
+                    <option value="Zhuang za">Zhuang</option>
+                    <option value="Zulu zu">Zulu</option>
+                </select>
+
+                <textarea  id="textInput"  placeholder="Enter Some Words that ou would like to translate here"></textarea>
+                <button type="button" class="btn btn-primary" id="paste-btn">Paste</button>
+                <button type="button" class="btn btn-success" id="copy-btn-left">Copy</button>
+                <button type="button" class="btn btn-danger" id="clear-btn-left">Clear</button>
+            </div>
+           
+            <div class="child">
+                <select class="form-select" aria-label="Default select example" id="toLanguage">
+                    <option value="Afar aa">Afar</option>
+                    <option value="Abkhazian ab">Abkhazian</option>
+                    <option value="Afrikaans af">Afrikaans</option>
+                    <option value="Akan ak">Akan</option>
+                    <option value="Albanian sq">Albanian</option>
+                    <option value="Amharic am">Amharic</option>
+                    <option value="Arabic ar">Arabic</option>
+                    <option value="Aragonese an">Aragonese</option>
+                    <option value="Armenian hy">Armenian</option>
+                    <option value="Assamese as">Assamese</option>
+                    <option value="Azerbaijani az">Azerbaijani</option>
+                    <option value="Bambara bm">Bambara</option>
+                    <option value="Bashkir ba">Bashkir</option>
+                    <option value="Basque eu">Basque</option>
+                    <option value="Belarusian be">Belarusian</option>
+                    <option value="Bengali bn">Bengali</option>
+                    <option value="Bosnian bs">Bosnian</option>
+                    <option value="Breton br">Breton</option>
+                    <option value="Bulgarian bg">Bulgarian</option>
+                    <option value="Burmese my">Burmese</option>
+                    <option value="Catalan ca">Catalan</option>
+                    <option value="Central Khmer-km">Central Khmer</option>
+                    <option value="Chechen ce">Chechen</option>
+                    <option value="Chichewa ny">Chichewa</option>
+                    <option value="Chinese zh">Chinese</option>
+                    <option value="Chuvash cv">Chuvash</option>
+                    <option value="Cornish kw">Cornish</option>
+                    <option value="Corsican co">Corsican</option>
+                    <option value="Croatian hr">Croatian</option>
+                    <option value="Czech cs">Czech</option>
+                    <option value="Danish da">Danish</option>
+                    <option value="Divehi dv">Divehi</option>
+                    <option value="Dutch nl">Dutch</option>
+                    <option value="Dzongkha dz">Dzongkha</option>
+                    <option value="English en">English</option>
+                    <option value="Esperanto eo">Esperanto</option>
+                    <option value="Estonian et">Estonian</option>
+                    <option value="Ewe ee">Ewe</option>
+                    <option value="Faroese fo">Faroese</option>
+                    <option value="Filipino fil" selected>Filipino</option>
+                    <option value="Finnish fi">Finnish</option>
+                    <option value="French fr">French</option>
+                    <option value="Fulah ff">Fulah</option>
+                    <option value="Galician gl">Galician</option>
+                    <option value="Ganda lg">Ganda</option>
+                    <option value="Georgian ka">Georgian</option>
+                    <option value="German de">German</option>
+                    <option value="Greek el">Greek</option>
+                    <option value="Guarani gn">Guarani</option>
+                    <option value="Gujarati gu">Gujarati</option>
+                    <option value="Haitian ht">Haitian</option>
+                    <option value="Hausa ha">Hausa</option>
+                    <option value="Hebrew he">Hebrew</option>
+                    <option value="Hindi hi">Hindi</option>
+                    <option value="Hungarian hu">Hungarian</option>
+                    <option value="Icelandic is">Icelandic</option>
+                    <option value="Ido io">Ido</option>
+                    <option value="Igbo ig">Igbo</option>
+                    <option value="Indonesian id">Indonesian</option>
+                    <option value="Interlingua ia">Interlingua</option>
+                    <option value="Interlingue ie">Interlingue</option>
+                    <option value="Inuktitut iu">Inuktitut</option>
+                    <option value="Inupiaq ik">Inupiaq</option>
+                    <option value="Irish ga">Irish</option>
+                    <option value="Italian it">Italian</option>
+                    <option value="Japanese ja">Japanese</option>
+                    <option value="Javanese jv">Javanese</option>
+                    <option value="Kalaallisut kl">Kalaallisut</option>
+                    <option value="Kannada kn">Kannada</option>
+                    <option value="Kashmiri ks">Kashmiri</option>
+                    <option value="Kazakh kk">Kazakh</option>
+                    <option value="Kikuyu ki">Kikuyu</option>
+                    <option value="Kinyarwanda rw">Kinyarwanda</option>
+                    <option value="Korean ko">Korean</option>
+                    <option value="Kurdish ku">Kurdish</option>
+                    <option value="Kyrgyz ky">Kyrgyz</option>
+                    <option value="Lao lo">Lao</option>
+                    <option value="Latin la">Latin</option>
+                    <option value="Latvian lv">Latvian</option>
+                    <option value="Lingala ln">Lingala</option>
+                    <option value="Lithuanian lt">Lithuanian</option>
+                    <option value="Luba-Katanga lu">Luba-Katanga</option>
+                    <option value="Luxembourgish lb">Luxembourgish</option>
+                    <option value="Macedonian mk">Macedonian</option>
+                    <option value="Malagasy mg">Malagasy</option>
+                    <option value="Malay ms">Malay</option>
+                    <option value="Malayalam ml">Malayalam</option>
+                    <option value="Maltese mt">Maltese</option>
+                    <option value="Manx gv">Manx</option>
+                    <option value="Maori mi">Maori</option>
+                    <option value="Marathi mr">Marathi</option>
+                    <option value="Mongolian mn">Mongolian</option>
+                    <option value="Navajo nv">Navajo</option>
+                    <option value="Nepali ne">Nepali</option>
+                    <option value="North Ndebele nd">North Ndebele</option>
+                    <option value="Northern Sami se">Northern Sami</option>
+                    <option value="Norwegian no">Norwegian</option>
+                    <option value="Norwegian Bokmål-nb">Norwegian Bokmål</option>
+                    <option value="Norwegian Nynorsk-nn">Norwegian Nynorsk</option>
+                    <option value="Occitan oc">Occitan</option>
+                    <option value="Oriya or">Oriya</option>
+                    <option value="Oromo om">Oromo</option>
+                    <option value="Ossetian os">Ossetian</option>
+                    <option value="Pashto ps">Pashto</option>
+                    <option value="Persian fa">Persian</option>
+                    <option value="Polish pl">Polish</option>
+                    <option value="Portuguese pt">Portuguese</option>
+                    <option value="Punjabi pa">Punjabi</option>
+                    <option value="Quechua qu">Quechua</option>
+                    <option value="Romanian ro">Romanian</option>
+                    <option value="Romansh rm">Romansh</option>
+                    <option value="Rundi rn">Rundi</option>
+                    <option value="Russian ru">Russian</option>
+                    <option value="Sango sg">Sango</option>
+                    <option value="Sanskrit sa">Sanskrit</option>
+                    <option value="Sardinian sc">Sardinian</option>
+                    <option value="Scottish Gaelic-gd">Scottish Gaelic</option>
+                    <option value="Serbian sr">Serbian</option>
+                    <option value="Shona sn">Shona</option>
+                    <option value="Sichuan Yi-ii">Sichuan Yi</option>
+                    <option value="Sindhi sd">Sindhi</option>
+                    <option value="Sinhala si">Sinhala</option>
+                    <option value="Slovak sk">Slovak</option>
+                    <option value="Slovenian sl">Slovenian</option>
+                    <option value="Somali so">Somali</option>
+                    <option value="South Ndebele-nr">South Ndebele</option>
+                    <option value="Southern Sotho-st">Southern Sotho</option>
+                    <option value="Spanish es">Spanish</option>
+                    <option value="Sundanese su">Sundanese</option>
+                    <option value="Swahili sw">Swahili</option>
+                    <option value="Swati ss">Swati</option>
+                    <option value="Swedish sv">Swedish</option>
+                    <option value="Tagalog tl">Tagalog</option>
+                    <option value="Tajik tg">Tajik</option>
+                    <option value="Tamil ta">Tamil</option>
+                    <option value="Tatar tt">Tatar</option>
+                    <option value="Telugu te">Telugu</option>
+                    <option value="Thai th">Thai</option>
+                    <option value="Tibetan bo">Tibetan</option>
+                    <option value="Tigrinya ti">Tigrinya</option>
+                    <option value="Tonga to">Tonga</option>
+                    <option value="Tsonga ts">Tsonga</option>
+                    <option value="Tswana tn">Tswana</option>
+                    <option value="Turkish tr">Turkish</option>
+                    <option value="Turkmen tk">Turkmen</option>
+                    <option value="Uyghur ug">Uyghur</option>
+                    <option value="Ukrainian uk">Ukrainian</option>
+                    <option value="Urdu ur">Urdu</option>
+                    <option value="Uzbek uz">Uzbek</option>
+                    <option value="Venda ve">Venda</option>
+                    <option value="Vietnamese vi">Vietnamese</option>
+                    <option value="Volapük vo">Volapük</option>
+                    <option value="Walloon wa">Walloon</option>
+                    <option value="Welsh cy">Welsh</option>
+                    <option value="Western Frisian-fy">Western Frisian</option>
+                    <option value="Wolof wo">Wolof</option>
+                    <option value="Xhosa xh">Xhosa</option>
+                    <option value="Yiddish yi">Yiddish</option>
+                    <option value="Yoruba yo">Yoruba</option>
+                    <option value="Zhuang za">Zhuang</option>
+                    <option value="Zulu zu">Zulu</option>
+                </select>
+
+                <textarea  id="textOutput"  disabled placeholder="Translated Text And Output Goes Here"></textarea>
+                <button type="button" class="btn btn-success" id="copy-btn-right">Copy</button>
+                <button type="button" class="btn btn-danger" id="clear-btn-right">Clear</button>
+            </div>
+        </div>
+
+    </div>
+
+    
+
+    <script src="js/script.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
